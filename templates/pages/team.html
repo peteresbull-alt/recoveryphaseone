@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Our Team · Vaultreck{% endblock %}
+{% block og_title %}Our Team · Vaultreck{% endblock %}
+{% block og_description %}Meet the investigators, analysts and counsel behind Vaultreck's fund recovery and financial investigation work.{% endblock %}
+{% block meta_description %}Meet the investigators, analysts and counsel behind Vaultreck's fund recovery and financial investigation work.{% endblock %}
+
+{% block breadcrumbs %}
+{% include 'partials/breadcrumbs.html' %}
+{% endblock %}
+
+{% block content %}
+
+<section class="bg-ink-950 text-white py-20 lg:py-24 px-6 lg:px-10">
+  <div class="max-w-[1400px] mx-auto max-w-3xl">
+    <p class="text-xs font-bold text-cargo-400 uppercase tracking-widest mb-4">Our Team</p>
+    <h1 class="text-4xl lg:text-6xl font-display font-bold leading-tight mb-6">The people behind every case.</h1>
+    <p class="text-white/60 text-lg leading-relaxed">
+      Vaultreck is led by a small, senior team spanning financial investigation, blockchain forensics
+      and legal compliance — the same people who are directly involved in your case, not a call centre
+      layer in front of them.
+    </p>
+  </div>
+</section>
+
+<!-- TEAM GRID -->
+<section class="py-20 lg:py-24 px-6 lg:px-10 bg-white">
+  <div class="max-w-[1200px] mx-auto space-y-10">
+    {% for member in team %}
+    <div class="grid sm:grid-cols-[200px_1fr] lg:grid-cols-[240px_1fr] gap-6 sm:gap-10 bg-white border border-ink-950/10 rounded-2xl p-6 sm:p-8 {% cycle '' 'reveal' 'reveal' 'reveal' %}">
+      <div class="aspect-square sm:aspect-[4/5] rounded-xl overflow-hidden bg-ink-950/5 flex-shrink-0">
+        <img src="{{ member.photo }}" alt="{{ member.name }}" loading="lazy" class="w-full h-full object-cover grayscale" />
+      </div>
+      <div class="flex flex-col justify-center">
+        <h2 class="text-2xl font-display font-bold text-ink-950 mb-1">{{ member.name }}</h2>
+        <p class="text-sm font-bold text-cargo-700 uppercase tracking-wide mb-4">{{ member.role }}</p>
+        <p class="text-ink-950/60 leading-relaxed">{{ member.bio }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- COLLECTIVE EXPERIENCE -->
+{% include 'partials/stats_band.html' %}
+
+<!-- JOIN THE TEAM -->
+<section class="py-20 lg:py-24 px-6 lg:px-10 bg-ink-950/[0.02]">
+  <div class="max-w-[900px] mx-auto text-center">
+    <p class="text-xs font-bold text-cargo-700 uppercase tracking-widest mb-4">Careers</p>
+    <h2 class="text-3xl lg:text-4xl font-display font-bold text-ink-950 leading-tight mb-5">Interested in joining us?</h2>
+    <p class="text-ink-950/60 leading-relaxed mb-8 max-w-xl mx-auto">
+      We're always looking for experienced investigators, analysts and compliance professionals who
+      take fraud victims seriously.
+    </p>
+    <a href="{% url 'careers' %}" class="inline-flex items-center px-7 py-3.5 text-sm font-bold text-ink-950 bg-cargo-500 hover:bg-cargo-400 rounded-xl transition-colors">
+      View Open Roles <i class="ph-duotone ph-arrow-right ml-2 text-xs" aria-hidden="true"></i>
+    </a>
+  </div>
+</section>
+
+{% include 'partials/cta_banner.html' %}
+
+{% endblock %}

@@ -15,7 +15,7 @@ Optional: pass show_view_all=True to add a "View all" link to the Insights hub
         <h2 class="text-2xl font-display font-bold text-ink-950">Live Scam &amp; Fraud Alerts</h2>
       </div>
       {% if show_view_all %}
-      <a href="{% url 'insights' %}?category=Scam%20Alerts" class="text-sm font-bold text-cargo-700 hover:text-cargo-600 inline-flex items-center">View all <i class="ph-duotone ph-arrow-right ml-1.5 text-xs" aria-hidden="true"></i></a>
+      <a href="{% url 'insights' %}" class="text-sm font-bold text-cargo-700 hover:text-cargo-600 inline-flex items-center">View all <i class="ph-duotone ph-arrow-right ml-1.5 text-xs" aria-hidden="true"></i></a>
       {% endif %}
     </div>
     <p class="text-sm text-ink-950/45 mb-10 max-w-2xl">

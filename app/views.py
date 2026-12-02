@@ -1,10 +1,16 @@
+from django.contrib import messages
 from django.http import Http404, HttpResponse
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.urls import reverse
-from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_GET, require_POST
 
 from . import content
-from .models import ContactSubmission
+from .models import (
+    ContactSubmission,
+    NewsletterSubscriber,
+    ReportFraudAttachment,
+    ReportFraudSubmission,
+)
 from .news_feed import get_fraud_news_alerts
 
 
@@ -13,16 +19,13 @@ from .news_feed import get_fraud_news_alerts
 # ============================================
 
 def home(request):
-    featured_insights = content.INSIGHTS[:4]
     return render(request, 'pages/home.html', {
         'title': 'Vaultreck — Trace. Recover. Restore.',
-        'featured_insights': featured_insights,
         'how_it_works': content.HOW_IT_WORKS,
         'stats': content.STATS,
         'services': content.SERVICES,
         'industries': content.INDUSTRIES,
-        'latest_insights': content.INSIGHTS[:3],
-        'news_alerts': get_fraud_news_alerts(limit=3),
+        'news_alerts': get_fraud_news_alerts(limit=4),
     })
 
 
@@ -47,7 +50,6 @@ def service_detail(request, slug):
         'title': f"{service['name']} · Vaultreck",
         'service': service,
         'related_services': related,
-        'related_insights': content.INSIGHTS[:3],
         'breadcrumbs': [
             {'label': 'Services', 'url': reverse('services')},
             {'label': service['name']},
@@ -87,32 +89,10 @@ def industry_detail(request, slug):
 # ============================================
 
 def insights(request):
-    category = request.GET.get('category', '')
     return render(request, 'pages/insights.html', {
         'title': 'Insights · Vaultreck',
-        'insights': content.INSIGHTS,
-        'categories': content.INSIGHT_CATEGORIES,
-        'selected_category': category,
-        'news_alerts': get_fraud_news_alerts(),
+        'news_alerts': get_fraud_news_alerts(limit=20),
         'breadcrumbs': [{'label': 'Insights'}],
-    })
-
-
-def insight_detail(request, slug):
-    insight = content.INSIGHTS_BY_SLUG.get(slug)
-    if not insight:
-        raise Http404('Insight not found')
-    related = [i for i in content.INSIGHTS if i['slug'] != slug and i['category'] == insight['category']][:3]
-    if len(related) < 3:
-        related += [i for i in content.INSIGHTS if i['slug'] != slug and i not in related][:3 - len(related)]
-    return render(request, 'pages/insight_detail.html', {
-        'title': f"{insight['title']} · Vaultreck",
-        'insight': insight,
-        'related_insights': related,
-        'breadcrumbs': [
-            {'label': 'Insights', 'url': reverse('insights')},
-            {'label': insight['title']},
-        ],
     })
 
 
@@ -125,6 +105,15 @@ def about(request):
         'title': 'About Us · Vaultreck',
         'team': content.LEADERSHIP_TEAM,
         'breadcrumbs': [{'label': 'About'}],
+    })
+
+
+def team(request):
+    return render(request, 'pages/team.html', {
+        'title': 'Our Team · Vaultreck',
+        'team': content.LEADERSHIP_TEAM,
+        'stats': content.STATS,
+        'breadcrumbs': [{'label': 'Team'}],
     })
 
 
@@ -149,6 +138,8 @@ def contact(request):
                 name=name, email=email, subject=subject, message=message, consent=consent,
             )
             submitted = True
+        else:
+            messages.error(request, 'Please fill in every field and accept the privacy consent before sending.')
     return render(request, 'pages/contact.html', {
         'title': 'Contact Us · Vaultreck',
         'breadcrumbs': [{'label': 'Contact'}],
@@ -165,10 +156,59 @@ def faq(request):
 
 
 def report_fraud(request):
+    submitted = False
+    if request.method == 'POST':
+        full_name = request.POST.get('full_name', '').strip()
+        email = request.POST.get('email', '').strip()
+        phone = request.POST.get('phone', '').strip()
+        country = request.POST.get('country', '').strip()
+        fraud_type = request.POST.get('fraud_type', '').strip()
+        platform = request.POST.get('platform', '').strip()
+        amount_lost = request.POST.get('amount_lost', '').strip()
+        currency = request.POST.get('currency', '').strip()
+        date_start = request.POST.get('date_start', '').strip()
+        date_end = request.POST.get('date_end', '').strip()
+        description = request.POST.get('description', '').strip()
+        consent = bool(request.POST.get('consent'))
+
+        required_ok = all([
+            full_name, email, phone, country, fraud_type,
+            amount_lost, currency, date_start, date_end, description, consent,
+        ])
+        if required_ok:
+            case = ReportFraudSubmission.objects.create(
+                full_name=full_name, email=email, phone=phone, country=country,
+                fraud_type=fraud_type, platform=platform, amount_lost=amount_lost,
+                currency=currency, date_start=date_start, date_end=date_end,
+                description=description, consent=consent,
+            )
+            for f in request.FILES.getlist('files')[:10]:
+                ReportFraudAttachment.objects.create(submission=case, image=f)
+            submitted = True
+        else:
+            messages.error(request, 'Please complete every required field before submitting.')
+
     return render(request, 'pages/report_fraud.html', {
         'title': 'Report a Fraud · Free Case Review · Vaultreck',
         'breadcrumbs': [{'label': 'Report a Fraud'}],
+        'submitted': submitted,
     })
+
+
+# ============================================
+# NEWSLETTER (footer form, posts from any page)
+# ============================================
+
+@require_POST
+def newsletter_subscribe(request):
+    email = request.POST.get('email', '').strip()
+    next_url = request.POST.get('next') or request.META.get('HTTP_REFERER') or reverse('home')
+    if email:
+        NewsletterSubscriber.objects.get_or_create(email=email)
+        messages.success(request, "You're subscribed — thanks for signing up.")
+    else:
+        messages.error(request, 'Please enter a valid email address.')
+    return redirect(next_url)
 
 
 # ============================================
@@ -205,13 +245,12 @@ def sitemap_xml(request):
     base = f"{request.scheme}://{request.get_host()}"
     static_paths = [
         reverse('home'), reverse('services'), reverse('industries'),
-        reverse('insights'), reverse('about'), reverse('careers'),
+        reverse('insights'), reverse('about'), reverse('team'), reverse('careers'),
         reverse('contact'), reverse('faq'), reverse('report_fraud'),
     ]
     paths = list(static_paths)
     paths += [reverse('service_detail', args=[s['slug']]) for s in content.SERVICES]
     paths += [reverse('industry_detail', args=[i['slug']]) for i in content.INDUSTRIES]
-    paths += [reverse('insight_detail', args=[i['slug']]) for i in content.INSIGHTS]
     paths += [reverse('legal_page', args=[p['slug']]) for p in content.LEGAL_PAGES]
 
     urls = ''.join(f'<url><loc>{base}{p}</loc></url>' for p in paths)

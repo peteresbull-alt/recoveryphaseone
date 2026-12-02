@@ -7,7 +7,6 @@ def nav_context(request):
     return {
         'nav_services': content.SERVICES,
         'nav_industries': content.INDUSTRIES,
-        'insight_categories': content.INSIGHT_CATEGORIES,
         'offices': content.OFFICES,
         'support_email': content.SUPPORT_EMAIL,
     }

@@ -406,210 +406,6 @@ INDUSTRIES_BY_SLUG = {i['slug']: i for i in INDUSTRIES}
 
 
 # ---------------------------------------------------------------------------
-# INSIGHTS (articles / reports / scam alerts / case studies)
-# ---------------------------------------------------------------------------
-
-INSIGHT_CATEGORIES = ['Articles', 'Reports', 'Scam Alerts', 'Case Studies']
-
-INSIGHTS = [
-    {
-        'slug': 'anatomy-of-a-pig-butchering-scam',
-        'title': 'The Anatomy of a "Pig Butchering" Scam',
-        'category': 'Articles',
-        'excerpt': 'How long-con investment scams build trust over weeks before the ask — and the warning signs that appear earlier than most victims realise.',
-        'date': date(2026, 9, 2),
-        'read_time': '6 min read',
-        'image': 'https://images.unsplash.com/photo-1518186285589-2f7649de83e0?auto=format&fit=crop&w=1200&q=80',
-        'body': [
-            'The term "pig butchering" describes a pattern, not a single scam: a scammer builds a '
-            'relationship over weeks or months — often starting with an unsolicited message — before '
-            'introducing the idea of a lucrative investment opportunity, usually involving cryptocurrency.',
-            'What makes this pattern effective is patience. Victims frequently describe weeks of ordinary, '
-            'friendly conversation before money ever enters the picture. By the time an investment is '
-            'suggested, trust has already been established.',
-            'Early warning signs include: a new contact who moves conversation off the original platform '
-            'quickly, consistent unwillingness to video call, and investment platforms that are not '
-            'independently verifiable through a regulator\'s register.',
-            'If you recognise this pattern and have already sent funds, time matters. Reach out for a '
-            'confidential case review as early as possible.',
-        ],
-    },
-    {
-        'slug': 'what-to-do-in-the-first-24-hours',
-        'title': 'What To Do in the First 24 Hours After Discovering Fraud',
-        'category': 'Articles',
-        'excerpt': 'A practical checklist for the actions that matter most immediately after realising you have been scammed.',
-        'date': date(2026, 8, 14),
-        'read_time': '5 min read',
-        'image': 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
-        'body': [
-            'The hours immediately after discovering fraud are disorienting, but a few early actions can '
-            'meaningfully affect the outcome of any later recovery effort.',
-            'Stop all further payments immediately, including any requests framed as "fees" to release '
-            'your funds — this is a common secondary scam targeting people who have already lost money.',
-            'Contact your bank or card provider to report the transaction and ask about chargeback or '
-            'reversal options. For wire transfers, ask specifically about a recall request.',
-            'Preserve every piece of evidence: messages, emails, wallet addresses, transaction IDs and '
-            'screenshots of the platform, taken before it potentially goes offline.',
-            'Report to the relevant national fraud reporting body and, where applicable, file a police '
-            'report — many institutions require this before they will investigate further.',
-        ],
-    },
-    {
-        'slug': 'recovery-scams-what-to-watch-for',
-        'title': 'Recovery Scams: What to Watch For',
-        'category': 'Scam Alerts',
-        'excerpt': 'Fraud victims are frequently targeted a second time by "recovery experts" who promise guaranteed results for an upfront fee.',
-        'date': date(2026, 10, 1),
-        'read_time': '4 min read',
-        'image': 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80',
-        'body': [
-            'A troubling pattern has emerged: people who have already lost money to fraud are targeted a '
-            'second time by individuals or firms posing as recovery specialists.',
-            'Genuine fraud investigation and recovery firms do not guarantee results. Recovery, where it '
-            'happens, depends on factors outside any firm\'s control — where funds were sent, how quickly '
-            'a case is reported, and the cooperation of banks or exchanges.',
-            'Be cautious of anyone who: guarantees recovery, asks for upfront payment in cryptocurrency or '
-            'gift cards, contacts you unsolicited claiming to have "found" your funds, or pressures you to '
-            'act immediately without time to verify who they are.',
-            'Vaultreck will never guarantee recovery, never ask for payment in cryptocurrency or gift '
-            'cards, and never contacts people who have not first reached out to us.',
-        ],
-    },
-    {
-        'slug': 'romance-scam-report-illustrative',
-        'title': 'Illustrative Case Study: Tracing Funds in a Romance Scam',
-        'category': 'Case Studies',
-        'excerpt': '[Illustrative example] How a multi-platform payment trail was reconstructed across bank transfers, gift cards and cryptocurrency.',
-        'date': date(2026, 7, 22),
-        'read_time': '7 min read',
-        'image': 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80',
-        'illustrative': True,
-        'body': [
-            'This case study is an illustrative, composite example based on common patterns we encounter. '
-            'It does not describe a real client or case.',
-            'An individual made contact through a social media platform and, over several months, built a '
-            'relationship that moved to private messaging. Payments began as small requests framed as '
-            'emergencies, escalating over time and shifting from gift cards to bank transfers and '
-            'eventually cryptocurrency.',
-            'The investigation reconstructed a complete timeline across all three payment methods, '
-            'identifying the receiving bank accounts and the cryptocurrency wallets and exchange used for '
-            'the final transfers.',
-            'Findings were compiled into a report submitted to the receiving bank\'s fraud team and to law '
-            'enforcement, supporting a formal fraud report and account freeze request.',
-        ],
-    },
-    {
-        'slug': 'investment-scam-report-illustrative',
-        'title': 'Illustrative Case Study: Unwinding a Fake Trading Platform',
-        'category': 'Case Studies',
-        'excerpt': '[Illustrative example] Tracing deposits made to a fraudulent trading platform back through payment processors to their ultimate destination.',
-        'date': date(2026, 6, 10),
-        'read_time': '6 min read',
-        'image': 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
-        'illustrative': True,
-        'body': [
-            'This case study is an illustrative, composite example based on common patterns we encounter. '
-            'It does not describe a real client or case.',
-            'A platform offering managed cryptocurrency trading accepted deposits over several months, '
-            'showing fabricated returns on an internal dashboard. Withdrawal requests were delayed and '
-            'eventually refused, with the platform citing various fees required before release.',
-            'Investigation traced deposits through a payment processor to an intermediary account, and '
-            'from there to a cluster of wallets associated with similar reported schemes.',
-            'A report was prepared identifying the platform operator\'s likely jurisdiction and payment '
-            'infrastructure, supporting a regulatory complaint and referral to law enforcement.',
-        ],
-    },
-    {
-        'slug': 'understanding-blockchain-analytics',
-        'title': 'Understanding Blockchain Analytics: A Non-Technical Guide',
-        'category': 'Articles',
-        'excerpt': 'What blockchain tracing tools can and cannot tell investigators, explained without the jargon.',
-        'date': date(2026, 5, 18),
-        'read_time': '8 min read',
-        'image': 'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1200&q=80',
-        'body': [
-            'Blockchain analytics tools map the flow of funds across public ledgers, but they do not by '
-            'themselves identify a real-world person. Understanding this distinction helps set realistic '
-            'expectations for any tracing engagement.',
-            'What these tools can do well: follow funds across transactions and wallets, cluster addresses '
-            'likely controlled by the same entity, and flag addresses associated with known exchanges, '
-            'mixers or illicit services.',
-            'What requires additional investigative work: connecting a wallet cluster to a real identity, '
-            'which typically requires cooperation from an exchange that holds know-your-customer '
-            'information on the account holder.',
-            'This is why exchange coordination is often the critical step in a tracing engagement — the '
-            'blockchain shows where funds went, but an exchange\'s records are often what connects that '
-            'destination to an identifiable party.',
-        ],
-    },
-    {
-        'slug': 'global-fraud-trends-report-2026',
-        'title': 'Global Fraud Trends: A Mid-Year Overview',
-        'category': 'Reports',
-        'excerpt': 'A summary of reported fraud typologies and emerging patterns across the markets we monitor.',
-        'date': date(2026, 7, 1),
-        'read_time': '10 min read',
-        'image': 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
-        'body': [
-            'This overview summarises fraud typologies and patterns observed across the cases and public '
-            'reporting we monitor. Figures referenced in the full report are sourced from named public '
-            'bodies where cited; where no source is given, figures are placeholders pending the full report.',
-            'Cryptocurrency-related fraud continues to account for a significant share of reported losses, '
-            'with investment-themed schemes remaining the most commonly reported subtype.',
-            'Romance and social engineering fraud shows a continued trend toward multi-platform campaigns, '
-            'with scammers moving conversations across several apps before introducing a financial request.',
-            'Business email compromise remains a significant threat to small and mid-sized businesses in '
-            'particular, where internal controls around payment approval are often less formalised.',
-            '[Full report with sourced statistics and methodology — placeholder pending publication.]',
-        ],
-    },
-    {
-        'slug': 'new-crypto-recovery-scam-alert',
-        'title': 'Alert: Fake "Blockchain Recovery Service" Targeting Scam Victims',
-        'category': 'Scam Alerts',
-        'excerpt': 'A new wave of unsolicited messages is targeting people who have posted publicly about cryptocurrency losses.',
-        'date': date(2026, 10, 15),
-        'read_time': '3 min read',
-        'image': 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80',
-        'body': [
-            'We are aware of unsolicited messages being sent to people who have posted publicly on social '
-            'media or forums about cryptocurrency losses, offering "guaranteed" recovery for an upfront fee '
-            'paid in cryptocurrency.',
-            'This is a secondary scam targeting people who have already lost money. No legitimate '
-            'investigation or recovery firm can guarantee an outcome, and none should ask for payment in '
-            'a form that cannot later be traced or reversed.',
-            'If you have been contacted in this way, do not send any payment, and consider reporting the '
-            'contact to the platform where you were messaged.',
-        ],
-    },
-    {
-        'slug': 'corporate-fraud-report-illustrative',
-        'title': 'Illustrative Case Study: Investigating Vendor Invoice Fraud',
-        'category': 'Case Studies',
-        'excerpt': '[Illustrative example] How a mid-sized business uncovered a long-running vendor fraud scheme through financial tracing.',
-        'date': date(2026, 4, 3),
-        'read_time': '6 min read',
-        'image': 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80',
-        'illustrative': True,
-        'body': [
-            'This case study is an illustrative, composite example based on common patterns we encounter. '
-            'It does not describe a real client or case.',
-            'A routine finance review flagged a vendor account with payment terms that had quietly '
-            'changed over time, with increasing invoice amounts approved without additional scrutiny.',
-            'Investigation found the vendor\'s bank details had been altered following what appeared to be '
-            'a compromised email exchange, redirecting payments to an account not controlled by the '
-            'legitimate vendor.',
-            'Findings supported both a recall request to the bank and a revised internal control process '
-            'for vendor payment detail changes going forward.',
-        ],
-    },
-]
-
-INSIGHTS_BY_SLUG = {i['slug']: i for i in INSIGHTS}
-
-
-# ---------------------------------------------------------------------------
 # TEAM / LEADERSHIP (placeholder names & roles — replace with real people)
 # ---------------------------------------------------------------------------
 
@@ -642,14 +438,11 @@ LEADERSHIP_TEAM = [
 
 
 # ---------------------------------------------------------------------------
-# OFFICES (placeholder addresses — replace with real locations)
+# OFFICES — empty until real office locations are supplied. Templates that
+# loop over `offices` are guarded so this renders nothing in the meantime.
 # ---------------------------------------------------------------------------
 
-OFFICES = [
-    {'city': '[City, Country]', 'address': '[Street Address Placeholder]'},
-    {'city': '[City, Country]', 'address': '[Street Address Placeholder]'},
-    {'city': '[City, Country]', 'address': '[Street Address Placeholder]'},
-]
+OFFICES = []
 
 SUPPORT_EMAIL = 'support@vaultreck.com'
 
@@ -706,7 +499,6 @@ LEGAL_PAGES = [
             {'heading': 'No Guarantee of Outcome', 'body': 'Nothing on this website constitutes a guarantee of recovery or any specific outcome. A case review is an assessment, not a commitment to a result, and any investigation we undertake is subject to a separate engagement agreement.'},
             {'heading': 'Intellectual Property', 'body': 'All content on this website, including text, graphics and logos, is the property of Vaultreck or its licensors and may not be reproduced or distributed without prior written permission.'},
             {'heading': 'Limitation of Liability', 'body': 'To the fullest extent permitted by law, Vaultreck is not liable for any indirect, incidental or consequential loss arising from your use of this website or reliance on information published on it.'},
-            {'heading': 'Governing Law', 'body': '[Governing law and jurisdiction to be confirmed once Vaultreck\'s legal entity and place of incorporation are finalised.]'},
         ],
     },
     {
@@ -733,7 +525,6 @@ LEGAL_PAGES = [
         'sections': [
             {'heading': 'How to Raise a Complaint', 'body': f'If you are unhappy with any aspect of our service, please email {SUPPORT_EMAIL} with details of your concern. Include your case reference, if you have one, so we can locate your file quickly.'},
             {'heading': 'What Happens Next', 'body': 'We will acknowledge your complaint within 5 business days, investigate the matter, and provide a written response within 20 business days. If a complaint is complex, we will let you know and give you an updated timeframe.'},
-            {'heading': 'Escalation', 'body': '[Details of any regulatory or ombudsman escalation route applicable to Vaultreck\'s licensing to be added once confirmed.]'},
         ],
     },
 ]

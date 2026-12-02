@@ -87,8 +87,13 @@
 <!-- LEADERSHIP -->
 <section class="py-20 lg:py-24 px-6 lg:px-10 bg-white">
   <div class="max-w-[1400px] mx-auto">
-    <p class="text-xs font-bold text-cargo-700 uppercase tracking-widest mb-4">Leadership</p>
-    <h2 class="text-3xl font-display font-bold text-ink-950 mb-12">Our leadership team</h2>
+    <div class="flex items-end justify-between flex-wrap gap-4 mb-12">
+      <div>
+        <p class="text-xs font-bold text-cargo-700 uppercase tracking-widest mb-4">Leadership</p>
+        <h2 class="text-3xl font-display font-bold text-ink-950">Our leadership team</h2>
+      </div>
+      <a href="{% url 'team' %}" class="text-sm font-bold text-cargo-700 hover:text-cargo-600 inline-flex items-center">Meet the full team <i class="ph-duotone ph-arrow-right ml-1.5 text-xs" aria-hidden="true"></i></a>
+    </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
       {% for member in team %}
       <div>

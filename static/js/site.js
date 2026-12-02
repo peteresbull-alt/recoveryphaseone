@@ -156,22 +156,11 @@
     var form = wizard.querySelector('form');
     if (form) {
       form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        if (!validateStep(currentStep)) return;
-
-        // ------------------------------------------------------------
-        // PLACEHOLDER: no backend is wired up yet. Replace this block
-        // with a real fetch()/POST to your case-intake API endpoint,
-        // e.g.:
-        //   fetch('/api/case-intake/', { method: 'POST', body: new FormData(form) })
-        //     .then(...)
-        // ------------------------------------------------------------
-
-        form.classList.add('hidden');
-        var confirmation = document.getElementById('fraud-wizard-confirmation');
-        if (confirmation) confirmation.classList.remove('hidden');
-        var progress = document.getElementById('fraud-wizard-progress');
-        if (progress) progress.classList.add('hidden');
+        // Client-side step validation only. If it passes, let the form submit
+        // normally (real POST to the server) — do not preventDefault here.
+        if (!validateStep(currentStep)) {
+          e.preventDefault();
+        }
       });
     }
 

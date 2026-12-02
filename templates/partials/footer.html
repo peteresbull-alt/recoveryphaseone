@@ -11,10 +11,6 @@
           Fund recovery and financial investigations. We trace, investigate and pursue recovery of
           money lost to fraud through lawful, coordinated action.
         </p>
-        <div class="flex items-center gap-3 mt-6">
-          <a href="#" aria-label="Vaultreck on LinkedIn" class="w-10 h-10 rounded-xl border border-white/15 flex items-center justify-center hover:border-cargo-400 hover:text-cargo-400 transition-colors"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
-          <a href="#" aria-label="Vaultreck on X" class="w-10 h-10 rounded-xl border border-white/15 flex items-center justify-center hover:border-cargo-400 hover:text-cargo-400 transition-colors"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
-        </div>
       </div>
 
       <div>
@@ -39,9 +35,6 @@
         <h3 class="text-xs font-bold text-white uppercase tracking-wider mb-4">Insights</h3>
         <ul class="space-y-2.5 text-sm">
           <li><a href="{% url 'insights' %}" class="hover:text-cargo-400 transition-colors">All Insights</a></li>
-          {% for category in insight_categories %}
-          <li><a href="{% url 'insights' %}?category={{ category|urlencode }}" class="hover:text-cargo-400 transition-colors">{{ category }}</a></li>
-          {% endfor %}
         </ul>
       </div>
 
@@ -49,6 +42,7 @@
         <h3 class="text-xs font-bold text-white uppercase tracking-wider mb-4">Company</h3>
         <ul class="space-y-2.5 text-sm">
           <li><a href="{% url 'about' %}" class="hover:text-cargo-400 transition-colors">About Us</a></li>
+          <li><a href="{% url 'team' %}" class="hover:text-cargo-400 transition-colors">Our Team</a></li>
           <li><a href="{% url 'careers' %}" class="hover:text-cargo-400 transition-colors">Careers</a></li>
           <li><a href="{% url 'contact' %}" class="hover:text-cargo-400 transition-colors">Contact</a></li>
           <li><a href="{% url 'faq' %}" class="hover:text-cargo-400 transition-colors">FAQ</a></li>
@@ -57,6 +51,7 @@
       </div>
     </div>
 
+    {% if offices %}
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 py-10 border-b border-white/10">
       {% for office in offices %}
       <div class="flex items-start gap-3">
@@ -68,6 +63,7 @@
       </div>
       {% endfor %}
     </div>
+    {% endif %}
 
     <div class="py-6 border-b border-white/10 flex items-center gap-3">
       <i class="ph-duotone ph-envelope-simple text-cargo-400 text-lg" aria-hidden="true"></i>
@@ -79,9 +75,11 @@
         <h3 class="text-sm font-bold text-white mb-1">Stay informed on emerging fraud trends</h3>
         <p class="text-sm text-white/45">Scam alerts and investigation insights — no spam, unsubscribe anytime.</p>
       </div>
-      <form class="flex flex-col sm:flex-row gap-3" action="#" method="post">
+      <form class="flex flex-col sm:flex-row gap-3" action="{% url 'newsletter_subscribe' %}" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.path }}" />
         <label for="footer-newsletter-email" class="sr-only">Email address</label>
-        <input id="footer-newsletter-email" type="email" required placeholder="you@email.com"
+        <input id="footer-newsletter-email" name="email" type="email" required placeholder="you@email.com"
           class="flex-1 rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-cargo-400" />
         <button type="submit" class="inline-flex items-center justify-center px-6 py-3 text-sm font-bold text-ink-950 bg-cargo-500 hover:bg-cargo-400 rounded-xl transition-colors whitespace-nowrap">
           Subscribe

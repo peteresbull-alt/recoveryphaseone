@@ -43,6 +43,15 @@
     {% include 'partials/footer.html' %}
     {% include 'partials/cookie_banner.html' %}
     <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+    {% if messages %}
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        {% for message in messages %}
+        showToast("{{ message.message|escapejs }}", "{{ message.tags }}".indexOf('error') !== -1 ? 'error' : 'success');
+        {% endfor %}
+      });
+    </script>
+    {% endif %}
 
     <script src="{% static 'js/site.js' %}" defer></script>
     {% include 'partials/scripts_base.html' %}
