@@ -411,28 +411,28 @@ INDUSTRIES_BY_SLUG = {i['slug']: i for i in INDUSTRIES}
 
 LEADERSHIP_TEAM = [
     {
-        'name': 'Alexandra Voss',
+        'name': 'Derrick Chapman',
         'role': 'Founder & Chief Executive Officer',
-        'bio': 'Alexandra founded Vaultreck after more than a decade working across financial crime investigation and asset recovery, and leads the firm\'s overall case strategy and institutional relationships.',
-        'photo': 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
+        'bio': 'Derrick founded Vaultreck after more than two decades working across financial crime investigation and institutional asset recovery, and leads the firm\'s overall case strategy and key institutional relationships.',
+        'photo': 'img/team/Derrick_Chapman.jpg',
     },
     {
-        'name': 'Marcus Chen',
+        'name': 'James Miller',
         'role': 'Head of Blockchain Forensics',
-        'bio': 'Marcus leads the blockchain forensics practice, overseeing wallet tracing, exchange coordination and forensic reporting across the firm\'s digital asset cases.',
-        'photo': 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80',
+        'bio': 'James leads Vaultreck\'s blockchain forensics practice, directing wallet tracing, exchange coordination and forensic reporting across the firm\'s digital asset cases.',
+        'photo': 'img/team/James_Miller.jpg',
     },
     {
-        'name': 'Daniel Okafor',
+        'name': 'Annabelle Christoph',
         'role': 'Head of Investigations',
-        'bio': 'Daniel oversees the firm\'s investigation teams, with a background spanning financial fraud casework, asset tracing and cross-border recovery coordination.',
-        'photo': 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80',
+        'bio': 'Annabelle oversees Vaultreck\'s investigation teams, bringing a background in financial fraud casework, evidence gathering and cross-border recovery coordination to every case the firm takes on.',
+        'photo': 'img/team/Annabelle_Christoph.jpeg',
     },
     {
-        'name': 'Thomas Reyes',
+        'name': 'Cynthia Andrews',
         'role': 'General Counsel & Head of Compliance',
-        'bio': 'Thomas leads Vaultreck\'s legal and compliance function, ensuring every engagement is conducted lawfully and in line with the regulatory standards of the jurisdictions the firm operates in.',
-        'photo': 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80',
+        'bio': 'Cynthia leads Vaultreck\'s legal and compliance function, making sure every engagement is conducted lawfully and meets the regulatory standards of the jurisdictions in which the firm operates.',
+        'photo': 'img/team/Cynthia_Andrews.jpeg',
     },
 ]
 

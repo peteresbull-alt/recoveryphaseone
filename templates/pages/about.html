@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}About Us · Vaultreck{% endblock %}
 {% block og_title %}About Us · Vaultreck{% endblock %}
@@ -98,7 +99,7 @@
       {% for member in team %}
       <div>
         <div class="aspect-[4/5] rounded-2xl overflow-hidden mb-4 bg-ink-950/5">
-          <img src="{{ member.photo }}" alt="" loading="lazy" class="w-full h-full object-cover grayscale" />
+          <img src="{% static member.photo %}" alt="" loading="lazy" class="w-full h-full object-cover grayscale" />
         </div>
         <h3 class="font-bold text-ink-950">{{ member.name }}</h3>
         <p class="text-sm text-cargo-700 font-semibold mb-2">{{ member.role }}</p>
